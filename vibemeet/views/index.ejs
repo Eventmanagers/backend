@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Backend dashboard</p>
+        <h1><%= title %></h1>
+        <p class="subtitle">This page shows the data currently stored in MongoDB for Vibemeet.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Events</h2>
+          <p class="count"><%= events.length %> records</p>
+          <ul>
+            <% events.forEach(function(event) { %>
+              <li><strong><%= event.title || 'Untitled event' %></strong><span><%= event.mood || '' %></span></li>
+            <% }); %>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Memories</h2>
+          <p class="count"><%= memories.length %> records</p>
+          <ul>
+            <% memories.forEach(function(memory) { %>
+              <li><strong><%= memory.caption || 'No caption' %></strong><span>Event: <%= memory.eventid || 'N/A' %></span></li>
+            <% }); %>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Registrations</h2>
+          <p class="count"><%= registrations.length %> records</p>
+          <ul>
+            <% registrations.forEach(function(registration) { %>
+              <li><strong>User: <%= registration.userid || 'N/A' %></strong><span>Event: <%= registration.eventid || 'N/A' %></span></li>
+            <% }); %>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Teams</h2>
+          <p class="count"><%= teams.length %> records</p>
+          <ul>
+            <% teams.forEach(function(team) { %>
+              <li><strong><%= team.teamname || 'Unnamed team' %></strong><span><%= (team.members || []).length %> members</span></li>
+            <% }); %>
+          </ul>
+        </article>
+
+        <article class="card full">
+          <h2>Users</h2>
+          <p class="count"><%= users.length %> records</p>
+          <ul>
+            <% users.forEach(function(user) { %>
+              <li><strong><%= user.name || 'Unnamed user' %></strong><span><%= user.email || 'No email' %></span></li>
+            <% }); %>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
